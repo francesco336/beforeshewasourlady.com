@@ -214,7 +214,7 @@ footer a{color:var(--cream)}
         <a class="btn" data-buy="hc" href="https://www.amazon.it/dp/B0HQFLXJJR" target="_blank" rel="noopener"><span>Rilegato</span><strong>22,99 €</strong></a>
         <a class="btn" data-buy="kd" href="https://www.amazon.it/dp/B0HQFT2G6P" target="_blank" rel="noopener"><span>Kindle</span><strong>4,99 €</strong></a>
       </div>
-      <p class="where-buy">Su Amazon.it. Il Kindle è incluso in Kindle Unlimited. <a href="#gruppi">Per i gruppi</a></p>
+      <p class="where-buy"><span class="promo-line">Su Amazon.it. Il Kindle è incluso in Kindle Unlimited.</span> <a href="#gruppi">Per i gruppi</a></p>
     </div>
   </div>
 </header>
@@ -377,7 +377,7 @@ footer a{color:var(--cream)}
         <a class="btn" data-buy="hc" href="https://www.amazon.it/dp/B0HQFLXJJR" target="_blank" rel="noopener"><span>Rilegato</span><strong>22,99 €</strong></a>
         <a class="btn" data-buy="kd" href="https://www.amazon.it/dp/B0HQFT2G6P" target="_blank" rel="noopener"><span>Kindle</span><strong>4,99 €</strong></a>
       </div>
-      <p class="small">Su Amazon.it. Il Kindle è incluso in Kindle Unlimited. <a href="#gruppi">Per parrocchie e gruppi</a></p>
+      <p class="small"><span class="promo-line">Su Amazon.it. Il Kindle è incluso in Kindle Unlimited.</span> <a href="#gruppi">Per parrocchie e gruppi</a></p>
     </div>
   </div>
 </section>
@@ -399,7 +399,7 @@ footer a{color:var(--cream)}
 <script>
 (function(){
   /* SETTINGS: same block as the English home page. */
-  var CFG={"prefix": "it-", "attribution": {"pb": "", "hc": "", "kd": ""}, "counter": "beforeshewasourlady", "kitForm": "", "copied": "Copiato.", "signup": {"event": "signup-piano", "subject": "Mandami il piano di lettura", "body": "Per favore mandate il piano di lettura di 33 giorni a: ", "done": "Grazie. Dovrebbe essersi aperto il tuo programma di posta: premi invia e il piano arriva.", "sending": "Invio in corso...", "confirm": "Grazie. Controlla la posta e conferma la tua email: il piano è in arrivo."}};
+  var CFG={"prefix": "it-", "attribution": {"pb": "", "hc": "", "kd": ""}, "promo": {"start": "2026-12-09T08:00:00Z", "end": "2026-12-14T07:59:00Z", "price": "Gratis", "line": "Su Amazon.it. Kindle gratis fino al 13 dicembre."}, "counter": "beforeshewasourlady", "kitForm": "", "copied": "Copiato.", "signup": {"event": "signup-piano", "subject": "Mandami il piano di lettura", "body": "Per favore mandate il piano di lettura di 33 giorni a: ", "done": "Grazie. Dovrebbe essersi aperto il tuo programma di posta: premi invia e il piano arriva.", "sending": "Invio in corso...", "confirm": "Grazie. Controlla la posta e conferma la tua email: il piano è in arrivo."}};
   var $=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
   var byId=function(i){return document.getElementById(i);};
   if(CFG.counter){
@@ -419,6 +419,12 @@ footer a{color:var(--cream)}
     var pos=box?box.getAttribute("data-pos"):"page";
     a.addEventListener("click",function(){track("amazon-"+k+"-"+pos);});
   });
+  /* Free Kindle promotion (KDP dates, PST): the Kindle buttons say "Gratis" only between start and end. */
+  var now=Date.now();
+  if(CFG.promo&&now>=Date.parse(CFG.promo.start)&&now<=Date.parse(CFG.promo.end)){
+    $("[data-buy=kd][href*=B0HQFT2G6P] strong, [data-buy=kd][href*=B0HQFT2G6P] b").forEach(function(el){el.textContent=CFG.promo.price;});
+    $(".promo-line").forEach(function(el){el.textContent=CFG.promo.line;});
+  }
   var bar=byId("bar");
   if(bar&&"IntersectionObserver" in window){
     var blocks=$(".buy");
