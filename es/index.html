@@ -217,7 +217,7 @@ footer a{color:var(--cream)}
         <a class="btn" data-buy="hc" href="https://www.amazon.com/-/es/dp/B0HV64B85F" target="_blank" rel="noopener"><span>Tapa dura</span><strong>$24.99</strong></a>
         <a class="btn" data-buy="kd" href="https://www.amazon.com/-/es/dp/B0HTKMQH3H" target="_blank" rel="noopener"><span>Kindle</span><strong>$6.99</strong></a>
       </div>
-      <p class="where-buy">Ya en Amazon. ¿Lees en inglés? <a href="#ingles">También en inglés</a></p>
+      <p class="where-buy"><span id="promo-line">Ya en Amazon.</span> ¿Lees en inglés? <a href="#ingles">También en inglés</a></p>
     </div>
   </div>
 </header>
@@ -334,7 +334,7 @@ footer a{color:var(--cream)}
 <script>
 (function(){
   /* SETTINGS: same block as the English home page. */
-  var CFG={"prefix": "es-", "attribution": {"pb": "", "hc": "", "kd": ""}, "counter": "beforeshewasourlady", "kitForm": "", "copied": "Copiado.", "signup": {"event": "signup-aviso", "subject": "Avísame cuando salga Antes de ser Nuestra Señora", "body": "Por favor, avísenme cuando salga la edición en español. Mi correo: ", "done": "Gracias. Se debió abrir tu programa de correo: presiona enviar y listo.", "sending": "Enviando...", "confirm": "Gracias. Revisa tu correo y confirma tu dirección."}};
+  var CFG={"prefix": "es-", "attribution": {"pb": "", "hc": "", "kd": ""}, "promo": {"start": "2026-12-11T08:00:00Z", "end": "2026-12-16T07:59:00Z", "price": "Gratis", "line": "Kindle gratis hasta el 15 de diciembre."}, "counter": "beforeshewasourlady", "kitForm": "", "copied": "Copiado.", "signup": {"event": "signup-aviso", "subject": "Avísame cuando salga Antes de ser Nuestra Señora", "body": "Por favor, avísenme cuando salga la edición en español. Mi correo: ", "done": "Gracias. Se debió abrir tu programa de correo: presiona enviar y listo.", "sending": "Enviando...", "confirm": "Gracias. Revisa tu correo y confirma tu dirección."}};
   var $=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
   var byId=function(i){return document.getElementById(i);};
   if(CFG.counter){
@@ -354,6 +354,12 @@ footer a{color:var(--cream)}
     var pos=box?box.getAttribute("data-pos"):"page";
     a.addEventListener("click",function(){track("amazon-"+k+"-"+pos);});
   });
+  /* Free Kindle promotion: the Spanish Kindle buttons (not the English ones) say "Gratis" only between start and end (KDP dates, PST). */
+  var now=Date.now();
+  if(CFG.promo&&now>=Date.parse(CFG.promo.start)&&now<=Date.parse(CFG.promo.end)){
+    $("[data-buy=kd][href*=B0HTKMQH3H] strong, [data-buy=kd][href*=B0HTKMQH3H] b").forEach(function(el){el.textContent=CFG.promo.price;});
+    if(byId("promo-line")){byId("promo-line").textContent=CFG.promo.line;}
+  }
   var bar=byId("bar");
   if(bar&&"IntersectionObserver" in window){
     var blocks=$(".buy");
