@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Antes de ser Nuestra Señora. La vida nunca contada de María de Nazaret, de Francesco Tamburriello. 33 capítulos breves, 8 ilustraciones, 8 Momentos de quietud. Próximamente en Amazon.">
+<meta name="description" content="Antes de ser Nuestra Señora. La vida nunca contada de María de Nazaret, de Francesco Tamburriello. 33 capítulos breves, 8 ilustraciones, 8 Momentos de quietud. Ya en Amazon, en tapa blanda, tapa dura y Kindle.">
 <meta property="og:title" content="Antes de ser Nuestra Señora">
 <meta property="og:description" content="En la Biblia habla seis veces. Este libro cuenta el resto.">
 <meta property="og:image" content="https://beforeshewasourlady.com/es/portada.jpg">
@@ -193,7 +193,7 @@ footer a{color:var(--cream)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Edición en español: todavía no está en Amazon */
+/* Edición en español */
 .soon-line{font-size:1rem;color:var(--on-night-soft);max-width:26rem}
 .hero .send{margin-top:.5rem;font-size:1.1rem;padding:.8rem 1.6rem}
 .hero .where-buy a{white-space:nowrap}
@@ -212,9 +212,12 @@ footer a{color:var(--cream)}
       <h1>Antes de ser <b>Nuestra Señora</b></h1>
       <p class="sub">La vida nunca contada de María de Nazaret</p>
       <p class="hook">En la Biblia habla seis veces. Este libro cuenta el resto.</p>
-      <a class="send" href="#aviso">Avísame cuando salga</a>
-      <p class="soon-line">Próximamente en Amazon, en tapa blanda, tapa dura y Kindle.</p>
-      <p class="where-buy">¿Lees en inglés? <a href="#ingles">La edición en inglés ya está en Amazon</a></p>
+      <div class="buy" data-pos="hero">
+        <a class="btn" data-buy="pb" href="https://www.amazon.com/-/es/dp/B0HV687HD8" target="_blank" rel="noopener"><span>Tapa blanda</span><strong>$16.99</strong></a>
+        <a class="btn" data-buy="hc" href="https://www.amazon.com/-/es/dp/B0HV64B85F" target="_blank" rel="noopener"><span>Tapa dura</span><strong>$24.99</strong></a>
+        <a class="btn" data-buy="kd" href="https://www.amazon.com/-/es/dp/B0HTKMQH3H" target="_blank" rel="noopener"><span>Kindle</span><strong>$6.99</strong></a>
+      </div>
+      <p class="where-buy">Ya en Amazon. ¿Lees en inglés? <a href="#ingles">También en inglés</a></p>
     </div>
   </div>
 </header>
@@ -264,22 +267,11 @@ footer a{color:var(--cream)}
         </div>
       </details>
       <p class="small center">Quedan treinta y dos capítulos.</p>
-      <p class="center"><a class="send dark" href="#aviso">Avísame cuando salga</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="advent" id="aviso">
-  <div class="wrap">
-    <div class="narrow stack">
-      <p class="eyebrow">Próximamente</p>
-      <h2>Te aviso el día que salga.</h2>
-      <p>Deja tu correo y te escribo cuando la edición en español esté en Amazon, en tapa blanda, tapa dura y Kindle.</p>
-      <form id="signup" method="post">
-        <label for="s-email">Tu correo <input id="s-email" name="email_address" type="email" required autocomplete="email"></label>
-        <button class="send" type="submit">Avísame</button>
-      </form>
-      <p class="small" id="signup-note" role="status">Nada de publicidad. Un solo correo, el día que salga.</p>
+      <div class="buy light mid" data-pos="chapter">
+        <a class="btn" data-buy="pb" href="https://www.amazon.com/-/es/dp/B0HV687HD8" target="_blank" rel="noopener"><span>Tapa blanda</span><strong>$16.99</strong></a>
+        <a class="btn" data-buy="hc" href="https://www.amazon.com/-/es/dp/B0HV64B85F" target="_blank" rel="noopener"><span>Tapa dura</span><strong>$24.99</strong></a>
+        <a class="btn" data-buy="kd" href="https://www.amazon.com/-/es/dp/B0HTKMQH3H" target="_blank" rel="noopener"><span>Kindle</span><strong>$6.99</strong></a>
+      </div>
     </div>
   </div>
 </section>
@@ -289,7 +281,7 @@ footer a{color:var(--cream)}
     <div class="card stack">
       <p class="eyebrow">Ya disponible en inglés</p>
       <h2 lang="en">Before She Was Our Lady</h2>
-      <p>Si lees en inglés, o quieres regalarlo esta Navidad, la edición en inglés ya está en Amazon.</p>
+      <p>¿Quieres regalarlo esta Navidad a alguien que lee en inglés? La edición en inglés también está en Amazon.</p>
       <div class="buy light" data-pos="english">
         <a class="btn" data-buy="pb" href="https://www.amazon.com/dp/B0HNHNNSDR" target="_blank" rel="noopener"><span>Tapa blanda</span><strong>$16.99</strong></a>
         <a class="btn" data-buy="hc" href="https://www.amazon.com/dp/B0HNHMGB3X" target="_blank" rel="noopener"><span>Tapa dura</span><strong>$24.99</strong></a>
@@ -316,8 +308,12 @@ footer a{color:var(--cream)}
     <div class="stack">
       <p class="eyebrow">Antes de ser Nuestra Señora</p>
       <h2>Conócela tal como era.</h2>
-      <a class="send dark" href="#aviso">Avísame cuando salga</a>
-      <p class="small">Próximamente en Amazon. <a href="#ingles">La edición en inglés ya está disponible</a></p>
+      <div class="buy light mid" data-pos="closing">
+        <a class="btn" data-buy="pb" href="https://www.amazon.com/-/es/dp/B0HV687HD8" target="_blank" rel="noopener"><span>Tapa blanda</span><strong>$16.99</strong></a>
+        <a class="btn" data-buy="hc" href="https://www.amazon.com/-/es/dp/B0HV64B85F" target="_blank" rel="noopener"><span>Tapa dura</span><strong>$24.99</strong></a>
+        <a class="btn" data-buy="kd" href="https://www.amazon.com/-/es/dp/B0HTKMQH3H" target="_blank" rel="noopener"><span>Kindle</span><strong>$6.99</strong></a>
+      </div>
+      <p class="small">En Amazon, en tapa blanda, tapa dura y Kindle.</p>
     </div>
   </div>
 </section>
@@ -328,6 +324,12 @@ footer a{color:var(--cream)}
     <div>Edición en español de <a href="../?lang=en" hreflang="en" lang="en"><i>Before She Was Our Lady</i></a>.</div>
   </div>
 </footer>
+
+<div class="bar" id="bar" data-pos="bar" hidden>
+  <a data-buy="pb" href="https://www.amazon.com/-/es/dp/B0HV687HD8" target="_blank" rel="noopener">Tapa blanda<b>$16.99</b></a>
+  <a data-buy="hc" href="https://www.amazon.com/-/es/dp/B0HV64B85F" target="_blank" rel="noopener">Tapa dura<b>$24.99</b></a>
+  <a data-buy="kd" href="https://www.amazon.com/-/es/dp/B0HTKMQH3H" target="_blank" rel="noopener">Kindle<b>$6.99</b></a>
+</div>
 
 <script>
 (function(){
